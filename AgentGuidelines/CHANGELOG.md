@@ -2,6 +2,74 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.0.60] - 2026-12-10
+
+### Added
+
+- Document expected GitHub fork workflow protections, automatic branch deletion, scheduled workflow recovery, and owner-specific watching. Require complete report-only coverage before enabling organization maintenance repairs.
+
+## [0.0.59] - 2026-12-10
+
+### Changed
+
+- Require SHA-256 GitHub consumers to disable automatic Codex Cloud code review for their repository during setup or adoption. The setup audit now requires repository-specific evidence and treats an enabled or unverified trigger as incomplete. PRs continue to use local Codex review.
+
+## [0.0.58] - 2026-12-10
+
+### Changed
+
+- Require self-hosted macOS runners for macOS-capable CI and release jobs, including the entire required `Review policy` path. Audit effective placement and protect persistent runners from untrusted workflows.
+- Reject literal GitHub-hosted macOS workflow selectors. Require the pinned review-policy action to run on self-hosted macOS.
+
+## [0.0.57] - 2026-12-10
+
+### Changed
+
+- Use local Codex review against the verified PR base and head for SHA-256 repositories. SHA-1 repositories continue to use the hosted review workflow.
+- Publish review-policy revision 2 and update consumer validation for the revised PR lifecycle contract. The existing completion audit continues to apply.
+
+## [0.0.56] - 2026-12-10
+
+### Fixed
+
+- Allow private and intentionally unlisted Swift packages to complete logging audits with local emoji and subsystem evidence. Require matching entries and unique emojis only for packages participating in the public Swift Package Collection.
+- Allow intentional emoji reuse outside the public collection when the reason is documented and the logs distinguish the packages.
+
+## [0.0.55] - 2026-12-05
+
+### Added
+
+- Made SHA-256 the default for new repositories and added an initial setup audit for local and hosted Git object formats.
+- Added attested SHA-256 release bundles for subtree installation, updates, and migration. Completion audits and pull request reviews now verify the committed subtree against its release in the consumer's Git object format.
+
+### Fixed
+
+- Fetch the canonical review policy in a SHA-1 repository even when the local Git default is SHA-256.
+
+## [0.0.54] - 2026-12-02
+
+### Added
+
+- Added task checkout instructions to the central and consumer root `AGENTS.md`. Agents start new implementation branches from the default-branch tip in the existing clean checkout. Creating a linked worktree requires an explicit owner request. A blocked start requires preserving local changes and asking the owner how to proceed.
+- Extended consumer setup validation to detect missing or modified checkout instructions when a project adopts the release.
+
+## [0.0.53] - 2026-11-19
+
+### Added
+
+- Documented opt-in automatic internal TestFlight delivery from a protected default branch, exact-commit delivery verification, and explicit external promotion of eligible Xcode Cloud builds.
+- Defined when to require App Review sign-in and how the completion audit verifies production and external TestFlight review records independently.
+
+## [0.0.52] - 2026-11-18
+
+### Added
+
+- Documented the `Review policy` check with a GitHub Actions example and a checklist for enrolling new repositories through the organization’s `review_policy_enabled` property.
+
+### Changed
+
+- Standardized review-policy guidance on one required check that depends on the published policy validator and the repository's existing CI jobs.
+
 ## [0.0.51] - 2026-11-12
 
 ### Added
