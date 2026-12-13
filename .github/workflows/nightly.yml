@@ -1,9 +1,21 @@
 ---
 name: Nightly Tests
 
+run-name: Nightly Tests ${{ inputs.mode }} ${{ inputs.slot }}
+
 on:
-  schedule:
-    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Manual or scheduled run
+        type: choice
+        options: [manual, timer]
+        default: manual
+        required: true
+      slot:
+        description: UTC date supplied by the timer (YYYYMMDD)
+        type: string
+        required: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
